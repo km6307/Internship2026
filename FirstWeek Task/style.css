@@ -1,4 +1,4 @@
-/* ---------- Variables ---------- */
+
 :root {
   /* colors */
   --navy: #0B1F3A;
@@ -8,7 +8,7 @@
   --white: #ffffff;
   --text-muted: #5B6B7F;
 
-  /* spacing (multiples of 8px) */
+  /* spacing  */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
@@ -21,7 +21,7 @@
   --shadow-hover: 0 8px 20px rgba(11, 31, 58, 0.14);
 }
 
-/* ---------- Base ---------- */
+/* Base */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -39,7 +39,7 @@ body {
 }
 
 main {
-  flex: 1; /* pushes the footer to the bottom on short pages */
+  flex: 1; 
 }
 
 .container {
@@ -49,7 +49,7 @@ main {
   padding: 0 var(--space-2);
 }
 
-/* ---------- Header ---------- */
+/*  Header  */
 .site-header {
   background: var(--navy);
   color: var(--white);
@@ -73,7 +73,7 @@ main {
   font-size: 0.95rem;
 }
 
-/* ---------- Stats ---------- */
+/* Stats */
 .stats {
   display: grid;
   grid-template-columns: 1fr; /* one column on phones */
@@ -106,7 +106,7 @@ main {
   margin-top: var(--space-1);
 }
 
-/* ---------- Habit cards ---------- */
+/* Habit cards */
 .section-title {
   font-size: 1.25rem;
   margin-bottom: var(--space-2);
