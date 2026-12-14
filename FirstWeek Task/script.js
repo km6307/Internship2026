@@ -1,5 +1,4 @@
 
-// Today's Date
 let today = new Date().toLocaleDateString("en-CA");
 
 document.getElementById("todayDate").textContent =
