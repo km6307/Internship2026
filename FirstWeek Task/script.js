@@ -1,5 +1,3 @@
-
-// Getting HTML elements
 let habitForm = document.getElementById("habitForm");
 let habitName = document.getElementById("habitName");
 let habitEmoji = document.getElementById("habitEmoji");
@@ -12,14 +10,12 @@ let thisWeek = document.getElementById("thisWeek");
 let weeklyChart = document.getElementById("weeklyChart");
 
 
-// Show current date
 let today = getDateString(0);
 
 document.getElementById("currentDate").textContent =
     new Date().toDateString();
 
 
-// Get saved habits
 let habits = [];
 
 try {
@@ -28,8 +24,6 @@ try {
     habits = [];
 }
 
-
-// Save habits in localStorage
 function saveHabits() {
     try {
         localStorage.setItem("habitlyHabits", JSON.stringify(habits));
@@ -38,8 +32,6 @@ function saveHabits() {
     }
 }
 
-
-// Get date
 function getDateString(daysAgo) {
     let date = new Date();
     date.setDate(date.getDate() - daysAgo);
@@ -51,14 +43,11 @@ function getDateString(daysAgo) {
     return year + "-" + month + "-" + day;
 }
 
-
-// Calculate habit streak
 function calculateStreak(completedDates) {
 
     let streak = 0;
     let startDay = 0;
 
-    // If today is not completed, start from yesterday
     if (!completedDates.includes(today)) {
         startDay = 1;
     }
@@ -77,8 +66,6 @@ function calculateStreak(completedDates) {
     return streak;
 }
 
-
-// Add new habit
 habitForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
@@ -93,7 +80,6 @@ habitForm.addEventListener("submit", function(event) {
         return;
     }
 
-    // Check if habit already exists
     let alreadyExists = habits.some(function(habit) {
         return habit.name.toLowerCase() === name.toLowerCase();
     });
@@ -120,7 +106,6 @@ habitForm.addEventListener("submit", function(event) {
 });
 
 
-// Complete habit
 function completeHabit(id) {
 
     let habit = habits.find(function(item) {
@@ -129,14 +114,12 @@ function completeHabit(id) {
 
     if (habit.completedDates.includes(today)) {
 
-        // Remove today's date
         habit.completedDates = habit.completedDates.filter(function(date) {
             return date !== today;
         });
 
     } else {
 
-        // Add today's date
         habit.completedDates.push(today);
 
     }
@@ -146,7 +129,6 @@ function completeHabit(id) {
 }
 
 
-// Delete habit
 function deleteHabit(id) {
 
     let confirmDelete = confirm("Do you want to delete this habit?");
@@ -162,19 +144,14 @@ function deleteHabit(id) {
     }
 }
 
-
-// Selected filter
 let currentFilter = "all";
 
-
-// Display all habits
 function renderHabits() {
 
     habitList.innerHTML = "";
 
     let filteredHabits = habits;
 
-    // Apply filter
     if (currentFilter === "done") {
 
         filteredHabits = habits.filter(function(habit) {
