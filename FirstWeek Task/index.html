@@ -4,93 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habitly</title>
+    <title>Habitly - Habit Tracker</title>
     <link rel="stylesheet" href="style1.css">
 </head>
 <body>
 
-    <header class="site-header">
-        <div class="container header-inner">
-            <h1 class="logo">🌱 Habitly</h1>
-            <p class="today" id="todayDate"></p>
-        </div>
+    <header>
+        <h2>🌱 Habitly</h2>
+        <p id="currentDate"></p>
     </header>
 
     <main class="container">
 
-        <!-- Daily Quote -->
-        <section class="quote-card">
-            <h2>🌟 Daily Motivation</h2>
-            <p id="quoteText">Loading...</p>
-            <p id="quoteAuthor"></p>
+        <section class="welcome">
+            <h1>Good Day! 👋</h1>
+            <p>Make every day a little better.</p>
         </section>
 
-        <!-- Summary -->
+        <!-- Summary section -->
         <section class="stats">
 
             <div class="stat-card">
-                <p class="stat-label">Done Today</p>
-                <p class="stat-value" id="doneToday">0/0</p>
+                <h3>Done Today</h3>
+                <h2 id="doneToday">0/0</h2>
             </div>
 
             <div class="stat-card">
-                <p class="stat-label">Total Habits</p>
-                <p class="stat-value" id="totalHabits">0</p>
+                <h3>Best Streak 🔥</h3>
+                <h2 id="bestStreak">0 Days</h2>
             </div>
 
             <div class="stat-card">
-                <p class="stat-label">Progress</p>
-                <p class="stat-value" id="progress">0%</p>
+                <h3>This Week</h3>
+                <h2 id="thisWeek">0%</h2>
             </div>
 
         </section>
 
-        <!-- Add Habit -->
-        <section class="add-section">
+        <!-- Daily quote -->
+        <section class="quote">
+            <h3>💡 Daily Motivation</h3>
+            <p id="dailyQuote">Loading...</p>
+        </section>
 
-            <h2 class="section-title">Add New Habit</h2>
+        <!-- Add habit -->
+        <section class="add-habit">
+            <h2>My Habits</h2>
 
             <form id="habitForm">
+                <input type="text" id="habitName"
+                    placeholder="Enter your habit">
 
-                <input type="text" id="habitInput"
-                    placeholder="Enter habit name">
+                <select id="habitEmoji">
+                    <option value="📚">📚</option>
+                    <option value="🏃">🏃</option>
+                    <option value="💧">💧</option>
+                    <option value="🧘">🧘</option>
+                    <option value="💻">💻</option>
+                    <option value="✍️">✍️</option>
+                </select>
 
-                <button type="submit" class="btn">Add Habit</button>
-
+                <button type="submit">Add Habit</button>
             </form>
 
-            <p>Select Emoji:</p>
-
-            <div class="emoji-row" id="emojiRow">
-                <button type="button" class="emoji-btn selected">🌱</button>
-                <button type="button" class="emoji-btn">💧</button>
-                <button type="button" class="emoji-btn">📚</button>
-                <button type="button" class="emoji-btn">🏃</button>
-                <button type="button" class="emoji-btn">🧘</button>
-                <button type="button" class="emoji-btn">💻</button>
-                <button type="button" class="emoji-btn">😴</button>
-            </div>
-
             <p id="message"></p>
-
         </section>
 
-        <!-- Habit List -->
-        <section>
+        <!-- Filter buttons -->
+        <section class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="done">Done Today</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+        </section>
 
-            <h2 class="section-title">Your Habits</h2>
+        <!-- Habit cards -->
+        <section id="habitList" class="habit-list"></section>
 
-            <div class="habit-grid" id="habitGrid"></div>
+        <!-- Weekly chart -->
+        <section class="chart-section">
+            <h2>📊 Weekly Progress</h2>
+            <p>Your progress in the last 7 days.</p>
 
+            <div id="weeklyChart" class="chart"></div>
         </section>
 
     </main>
 
-    <footer class="site-footer">
-        <p>
-            Built with CodGen Frontend Internship |
-            <a href="https://codgen.in">codgen.in</a>
-        </p>
+    <footer>
+        Built with CodGen Frontend Internship | Habitly
     </footer>
 
     <script src="script.js"></script>
