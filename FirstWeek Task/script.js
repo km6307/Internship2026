@@ -268,8 +268,6 @@ function updateStats() {
 
     bestStreak.textContent = highest + " Days";
 
-
-    // Calculate weekly percentage
     let totalCompleted = 0;
 
     habits.forEach(function(habit) {
@@ -300,7 +298,6 @@ function updateStats() {
 }
 
 
-// Create weekly chart
 function createWeeklyChart() {
 
     weeklyChart.innerHTML = "";
@@ -345,7 +342,6 @@ function createWeeklyChart() {
 
         bar.style.height = percentage + "%";
 
-        // Highlight today's bar
         if (i === 0) {
             bar.classList.add("today");
         }
@@ -384,7 +380,6 @@ filterButtons.forEach(function(button) {
 });
 
 
-// Daily quote
 async function loadQuote() {
 
     let quote = document.getElementById("dailyQuote");
@@ -422,7 +417,5 @@ async function loadQuote() {
     }
 }
 
-
-// Run the functions
 renderHabits();
 loadQuote();

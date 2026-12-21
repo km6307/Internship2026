@@ -213,7 +213,6 @@ button:hover {
     margin-top: 25px;
     border-bottom: 1px solid #CBD5E1;
 }
-
 .bar-item {
     flex: 1;
     height: 100%;
@@ -223,7 +222,6 @@ button:hover {
     align-items: center;
     gap: 8px;
 }
-
 .bar {
     width: 70%;
     max-width: 45px;
