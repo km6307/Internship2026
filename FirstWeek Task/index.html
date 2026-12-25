@@ -5,88 +5,132 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Habitly - Habit Tracker</title>
-    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <header>
-        <h2>🌱 Habitly</h2>
-        <p id="currentDate"></p>
-    </header>
-        <main class="container">
 
-        <section  ion class="welcome">
-          <h1>Good Day! 👋</h1>
-            <p>Make every day a little better.</p>
+    <header class="header">
+        <div class="logo">Habitly.</div>
+
+        <div class="header-right">
+            <span id="todayDate"></span>
+            <button id="themeBtn" class="theme-btn"
+                aria-label="Switch color theme">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Good Morning! 👋</h1>
+                <p>Small steps every day lead to big results.</p>
+            </div>
+            <div class="streak-box">
+                <span>🔥</span>
+                <div>
+                    <h2 id="streakCount">0</h2>
+                    <p>Day Streak</p>
+                </div>
+            </div>
         </section>
 
         <section class="stats">
-
             <div class="stat-card">
-                <h3>Done Today</h3>
-                <h2 id="doneToday">0/0</h2>
+                <p>Total Habits</p>
+                <h2 id="totalHabits">0</h2>
             </div>
 
             <div class="stat-card">
-                <h3>Best Streak 🔥</h3>
-                <h2 id="bestStreak">0 Days</h2>
+                <p>Completed</p>
+                <h2 id="completedHabits">0</h2>
             </div>
 
             <div class="stat-card">
-                <h3>This Week</h3>
-                <h2 id="thisWeek">0%</h2>
+                <p>Daily Progress</p>
+                <h2 id="progressPercent">0%</h2>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <div class="section-heading">
+                <h2>Today's Progress</h2>
+                <span id="progressText">0 of 0 completed</span>
             </div>
 
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
         </section>
 
-        <section class="quote">
-            <h3>💡 Daily Motivation</h3>
-            <p id="dailyQuote">Loading...</p>
+        <section class="habits-section">
+            <div class="section-heading">
+                <h2>My Habits</h2>
+                <button class="add-btn" id="addHabitBtn">
+                    + Add Habit
+                </button>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="pending">Pending</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <div id="habitList" class="habit-list"></div>
         </section>
-
-        <section class="add-habit">
-            <h2>My Habits</h2>
-
-            <form id="habitForm">
-                <input type="text" id="habitName"
-                    placeholder="Enter your habit">
-
-                <select id="habitEmoji">
-                    <option value="📚">📚</option>
-                    <option value="🏃">🏃</option>
-                    <option value="💧">💧</option>
-                    <option value="🧘">🧘</option>
-                    <option value="💻">💻</option>
-                    <option value="✍️">✍️</option>
-                </select>
-
-                <button type="submit">Add Habit</button>
-            </form>
-
-            <p id="message"></p>
-        </section>
-
-        <section class="filters">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="done">Done Today</button>
-            <button class="filter-btn" data-filter="pending">Pending</button>
-        </section>
-
-        <section id="habitList" class="habit-list"></section>
 
         <section class="chart-section">
-            <h2>📊 Weekly Progress</h2>
-            <p>Your progress in the last 7 days.</p>
-
+            <h2>Weekly Activity</h2>
+            <p>Your habit completion this week</p>
             <div id="weeklyChart" class="chart"></div>
+        </section>
+
+        <section class="quote-section">
+            <h2>Daily Motivation ✨</h2>
+            <p id="dailyQuote">
+                Success is the sum of small efforts repeated every day.
+            </p>
         </section>
 
     </main>
 
+    <div id="habitModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal"
+                aria-label="Close add habit form">×</button>
+
+            <h2>Add New Habit</h2>
+
+            <form id="habitForm">
+                <label for="habitName">Habit Name</label>
+                <input type="text" id="habitName"
+                    placeholder="Enter your habit" required>
+
+                <label for="habitIcon">Choose Icon</label>
+                <select id="habitIcon">
+                    <option value="💧">💧 Water</option>
+                    <option value="📚">📚 Reading</option>
+                    <option value="🏃">🏃 Running</option>
+                    <option value="🧘">🧘 Meditation</option>
+                    <option value="💻">💻 Coding</option>
+                    <option value="😴">😴 Sleep</option>
+                    <option value="⭐">⭐ Other</option>
+                </select>
+
+                <button type="submit" class="add-btn full-btn">
+                    Save Habit
+                </button>
+            </form>
+        </div>
+    </div>
+
     <footer>
-        Built with CodGen Frontend Internship | Habitly
+        <p>Made with ❤️ using Habitly</p>
     </footer>
 
     <script src="script.js"></script>
-
 </body>
 </html>
