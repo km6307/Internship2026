@@ -1,6 +1,3 @@
-
-// Theme Settings
-
 const themeBtn = document.getElementById("themeBtn");
 
 let savedTheme = localStorage.getItem("habitlyTheme");
@@ -39,9 +36,6 @@ themeBtn.addEventListener("click", function () {
     updateThemeButton();
 });
 
-
-// Default Habits
-
 const defaultHabits = [
     { id: 1, name: "Drink Water", icon: "💧", completedDates: [] },
     { id: 2, name: "Read 20 Pages", icon: "📚", completedDates: [] },
@@ -63,9 +57,6 @@ const progressFill = document.getElementById("progressFill");
 const progressText = document.getElementById("progressText");
 const streakCount = document.getElementById("streakCount");
 
-
-// Date Settings
-
 function getToday() {
     return new Date().toLocaleDateString("en-CA");
 }
@@ -78,21 +69,13 @@ document.getElementById("todayDate").textContent =
     });
 
 
-// Save Data
-
 function saveHabits() {
     localStorage.setItem("habitlyHabits", JSON.stringify(habits));
 }
 
-
-// Check Completed Habits
-
 function isCompleted(habit) {
     return habit.completedDates.includes(getToday());
 }
-
-
-// Display Habits
 
 function showHabits() {
     habitList.innerHTML = "";
@@ -169,9 +152,6 @@ function showHabits() {
     showChart();
 }
 
-
-// Complete Habit
-
 function completeHabit(id, button) {
 
     let habit = habits.find(function (item) {
@@ -197,9 +177,6 @@ function completeHabit(id, button) {
     showHabits();
 }
 
-
-// Delete Habit
-
 function deleteHabit(id) {
 
     habits = habits.filter(function (habit) {
@@ -210,8 +187,6 @@ function deleteHabit(id) {
     showHabits();
 }
 
-
-// Add Habit Modal
 
 const modal = document.getElementById("habitModal");
 const addHabitBtn = document.getElementById("addHabitBtn");
@@ -261,8 +236,6 @@ habitForm.addEventListener("submit", function (event) {
 });
 
 
-// Filters
-
 document.querySelectorAll(".filter-btn").forEach(function (button) {
 
     button.addEventListener("click", function () {
@@ -279,8 +252,6 @@ document.querySelectorAll(".filter-btn").forEach(function (button) {
     });
 });
 
-
-// Update Statistics
 
 function updateStats() {
 
@@ -304,9 +275,6 @@ function updateStats() {
 
     updateStreak();
 }
-
-
-// Calculate Streak
 
 function updateStreak() {
 
@@ -345,8 +313,6 @@ function updateStreak() {
     }
 }
 
-
-// Weekly Chart
 
 function showChart() {
 
@@ -409,8 +375,6 @@ function showChart() {
 }
 
 
-// Daily Quote
-
 const quotes = [
     "Success is the sum of small efforts repeated every day.",
     "Don't stop until you are proud.",
@@ -424,7 +388,5 @@ let todayNumber = new Date().getDate();
 document.getElementById("dailyQuote").textContent =
     quotes[todayNumber % quotes.length];
 
-
-// Initial Display
 
 showHabits();

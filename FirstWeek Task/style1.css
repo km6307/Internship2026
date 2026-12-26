@@ -1,6 +1,4 @@
 
-/* Basic Settings */
-
 * {
     margin: 0;
     padding: 0;
@@ -50,6 +48,7 @@ body {
     align-items: center;
     border-bottom: 1px solid var(--border);
     transition: background 0.3s ease;
+   border-radius: 20px;
 }
 
 .logo {
